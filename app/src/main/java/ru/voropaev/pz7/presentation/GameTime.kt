@@ -13,6 +13,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
@@ -23,14 +26,25 @@ import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import ru.voropaev.pz7.R
 import ru.voropaev.pz7.domain.Game
 import ru.voropaev.pz7.domain.GameRepository
 import ru.voropaev.pz7.domain.isValidEmail
 
-private val colors = darkColorScheme(
-    primary = Color(0xFFC9FF68), onPrimary = Color(0xFF202C12),
-    background = Color(0xFF181526), surface = Color(0xFF211C33),
-    secondaryContainer = Color(0xFF352C50), tertiary = Color(0xFFCFBBFF)
+private val colors = lightColorScheme(
+    primary = Color(0xFFBC1647), onPrimary = Color.White,
+    background = Color(0xFFFFF8FA), surface = Color(0xFFFFFBFC),
+    secondaryContainer = Color(0xFFFFDCE6), tertiary = Color(0xFF654C94)
+)
+private val poppins = FontFamily(Font(R.font.poppins_regular), Font(R.font.poppins_semibold, FontWeight.SemiBold))
+private val defaultType = Typography()
+private val gameType = defaultType.copy(
+    displayMedium = defaultType.displayMedium.copy(fontFamily = poppins, fontWeight = FontWeight.SemiBold),
+    displaySmall = defaultType.displaySmall.copy(fontFamily = poppins, fontWeight = FontWeight.SemiBold),
+    headlineLarge = defaultType.headlineLarge.copy(fontFamily = poppins, fontWeight = FontWeight.SemiBold),
+    titleLarge = defaultType.titleLarge.copy(fontFamily = poppins, fontWeight = FontWeight.SemiBold),
+    bodyLarge = defaultType.bodyLarge.copy(fontFamily = poppins),
+    labelLarge = defaultType.labelLarge.copy(fontFamily = poppins, fontWeight = FontWeight.SemiBold)
 )
 private val welcome = listOf(
     "Find your team" to "Найдите единомышленников и соберите команду.",
@@ -90,7 +104,7 @@ fun GameTime(repository: GameRepository, prefs: SharedPreferences) {
         } else "landing")
     }
 
-    MaterialTheme(colorScheme = colors) {
+    MaterialTheme(colorScheme = colors, typography = gameType) {
         ModalNavigationDrawer(
             drawerState = drawer,
             gesturesEnabled = page == "landing",
@@ -110,7 +124,7 @@ fun GameTime(repository: GameRepository, prefs: SharedPreferences) {
                 }
             }
         ) {
-            Surface(modifier = Modifier.fillMaxSize()) {
+            Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 Column(Modifier.fillMaxSize().padding(24.dp)) {
                     Text("GaameTime", style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.primary)
