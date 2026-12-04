@@ -114,6 +114,13 @@ fun GameTime(repository: GameRepository, prefs: SharedPreferences) {
                 Column(Modifier.fillMaxSize().padding(24.dp)) {
                     Text("GaameTime", style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.primary)
+                    if (page == "register" || page == "login") {
+                        Text(
+                            if (page == "register") "Create Account" else "Sign In",
+                            modifier = Modifier.padding(top = 12.dp),
+                            style = MaterialTheme.typography.headlineLarge
+                        )
+                    }
                     error?.let { message ->
                         Card(Modifier.fillMaxWidth().padding(top = 12.dp)) {
                             Row(Modifier.padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -203,7 +210,6 @@ private fun AuthForm(register: Boolean, busy: Boolean, onSubmit: (String, String
     var password by remember { mutableStateOf("") }
     var visible by remember { mutableStateOf(false) }
     var checked by remember { mutableStateOf(false) }
-    Text(if (register) "Create Account" else "Sign In", style = MaterialTheme.typography.headlineLarge)
     OutlinedTextField(email, { email = it }, label = { Text("Email") }, singleLine = true,
         isError = checked && !isValidEmail(email), modifier = Modifier.fillMaxWidth())
     if (checked && !isValidEmail(email)) Text("Введите адрес вида name@domain.ru", color = MaterialTheme.colorScheme.error)
